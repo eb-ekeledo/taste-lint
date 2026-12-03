@@ -1,0 +1,43 @@
+{
+  "design": "Margin",
+  "page": "examples/patterns/after.html",
+  "routes": [
+    "/"
+  ],
+  "widths": [
+    375,
+    1280
+  ],
+  "score": 100,
+  "threshold": 80,
+  "pass": true,
+  "categories": {
+    "color": {
+      "problems": 0,
+      "score": 100
+    },
+    "type": {
+      "problems": 0,
+      "score": 100
+    },
+    "spacing": {
+      "problems": 0,
+      "score": 100
+    },
+    "radius": {
+      "problems": 0,
+      "score": 100
+    },
+    "contrast": {
+      "problems": 0,
+      "score": 100
+    },
+    "patterns": {
+      "problems": 0,
+      "score": 100
+    }
+  },
+  "elementsChecked": 70,
+  "designWarnings": [],
+  "findings": []
+}

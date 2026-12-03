@@ -1,0 +1,824 @@
+{
+  "design": "Margin",
+  "page": "examples/patterns/before.html",
+  "routes": [
+    "/"
+  ],
+  "widths": [
+    375,
+    1280
+  ],
+  "score": 15,
+  "threshold": 80,
+  "pass": false,
+  "categories": {
+    "color": {
+      "problems": 21,
+      "score": 0
+    },
+    "type": {
+      "problems": 7,
+      "score": 16
+    },
+    "spacing": {
+      "problems": 11,
+      "score": 0
+    },
+    "radius": {
+      "problems": 5,
+      "score": 40
+    },
+    "contrast": {
+      "problems": 4,
+      "score": 52
+    },
+    "patterns": {
+      "problems": 12,
+      "score": 0
+    }
+  },
+  "elementsChecked": 73,
+  "designWarnings": [],
+  "findings": [
+    {
+      "category": "radius",
+      "value": "24px",
+      "detail": "Corner radius 24px on form isn't a rounded token",
+      "fix": "Use rounded.lg (16px)",
+      "count": 2,
+      "crop": "evidence/1.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#B91C1C",
+      "detail": "Off-palette text colour #B91C1C on div.alert",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/2.png",
+      "where": "Invalid password. Please try again.",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#FEE2E2",
+      "detail": "Off-palette background colour #FEE2E2 on div.alert",
+      "fix": "Use colors.line (#E4E2DD)",
+      "count": 2,
+      "crop": "evidence/3.png",
+      "where": "Invalid password. Please try again.",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "type",
+      "value": "14px",
+      "detail": "Font size 14px on div.alert isn't on the type scale",
+      "fix": "Use typography.body (15px)",
+      "count": 2,
+      "crop": "evidence/4.png",
+      "where": "Invalid password. Please try again.",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "10px",
+      "detail": "Spacing 10px on div.alert is off the scale",
+      "fix": "Use spacing.sm (8px)",
+      "count": 28,
+      "crop": "evidence/5.png",
+      "where": "Invalid password. Please try again.",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "14px",
+      "detail": "Spacing 14px on div.alert is off the scale",
+      "fix": "Use spacing.md (12px)",
+      "count": 32,
+      "crop": "evidence/6.png",
+      "where": "Invalid password. Please try again.",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "radius",
+      "value": "8px",
+      "detail": "Corner radius 8px on div.alert isn't a rounded token",
+      "fix": "Use rounded.sm (6px)",
+      "count": 14,
+      "crop": "evidence/7.png",
+      "where": "Invalid password. Please try again.",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#111827",
+      "detail": "Off-palette text colour #111827 on h1",
+      "fix": "Use colors.ink (#141413)",
+      "count": 20,
+      "crop": "evidence/8.png",
+      "where": "Welcome Back! 👋",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "type",
+      "value": "28px",
+      "detail": "Font size 28px on h1 isn't on the type scale",
+      "fix": "Use typography.title (18px)",
+      "count": 2,
+      "crop": "evidence/9.png",
+      "where": "Welcome Back! 👋",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "type",
+      "value": "800",
+      "detail": "Font weight 800 on h1 isn't used in DESIGN.md",
+      "fix": "Use 650",
+      "count": 4,
+      "crop": "evidence/10.png",
+      "where": "Welcome Back! 👋",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "6px",
+      "detail": "Spacing 6px on h1 is off the scale",
+      "fix": "Use spacing.xs (4px)",
+      "count": 2,
+      "crop": "evidence/11.png",
+      "where": "Welcome Back! 👋",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#6B7280",
+      "detail": "Off-palette text colour #6B7280 on p.sub",
+      "fix": "Use colors.muted (#5E5D59)",
+      "count": 10,
+      "crop": "evidence/12.png",
+      "where": "We're so happy to see you again. Sign in",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "28px",
+      "detail": "Spacing 28px on p.sub is off the scale",
+      "fix": "Use spacing.xl (24px)",
+      "count": 2,
+      "crop": "evidence/13.png",
+      "where": "We're so happy to see you again. Sign in",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#D1D5DB",
+      "detail": "Off-palette border colour #D1D5DB on input",
+      "fix": "Use colors.line (#E4E2DD)",
+      "count": 4,
+      "crop": "evidence/14.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "20px",
+      "detail": "Spacing 20px on div.meta is off the scale",
+      "fix": "Use spacing.lg (16px)",
+      "count": 8,
+      "crop": "evidence/15.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "3px",
+      "detail": "Spacing 3px on input is off the scale",
+      "fix": "Use spacing.xs (4px)",
+      "count": 16,
+      "crop": "evidence/16.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#4F46E5",
+      "detail": "Off-palette text colour #4F46E5 on a",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 6,
+      "crop": "evidence/17.png",
+      "where": "Forgot password?",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "radius",
+      "value": "12px",
+      "detail": "Corner radius 12px on button.primary isn't a rounded token",
+      "fix": "Use rounded.md (10px)",
+      "count": 8,
+      "crop": "evidence/18.png",
+      "where": "Sign In",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "contrast",
+      "value": "#FFFFFF on #FFFFFF",
+      "detail": "Text \"Sign In\" is 1.00:1, needs 4.5:1",
+      "fix": "Use colors.muted (#5E5D59) on this background",
+      "count": 4,
+      "crop": "evidence/19.png",
+      "where": "Sign In",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#9CA3AF",
+      "detail": "Off-palette text colour #9CA3AF on div.or",
+      "fix": "Use colors.line (#E4E2DD)",
+      "count": 22,
+      "crop": "evidence/20.png",
+      "where": "or continue with",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "contrast",
+      "value": "#9CA3AF on #FFFFFF",
+      "detail": "Text \"or continue with\" is 2.54:1, needs 4.5:1",
+      "fix": "Use colors.muted (#5E5D59) on this background",
+      "count": 22,
+      "crop": "evidence/21.png",
+      "where": "or continue with",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#2563EB",
+      "detail": "Off-palette background colour #2563EB on button.alt",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/22.png",
+      "where": "Use a passkey",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#10B981",
+      "detail": "Off-palette background colour #10B981 on button.create",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/23.png",
+      "where": "Create Account",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "18px",
+      "detail": "Spacing 18px on button.create is off the scale",
+      "fix": "Use spacing.lg (16px)",
+      "count": 2,
+      "crop": "evidence/24.png",
+      "where": "Create Account",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "contrast",
+      "value": "#FFFFFF on #10B981",
+      "detail": "Text \"Create Account\" is 2.54:1, needs 4.5:1",
+      "fix": "Use colors.ink (#141413) on this background",
+      "count": 2,
+      "crop": "evidence/25.png",
+      "where": "Create Account",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "type",
+      "value": "11px",
+      "detail": "Font size 11px on p.terms isn't on the type scale",
+      "fix": "Use typography.mono (12px)",
+      "count": 8,
+      "crop": "evidence/26.png",
+      "where": "By signing in you agree to our Terms of ",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "type",
+      "value": "17px",
+      "detail": "Font size 17px on div.brand isn't on the type scale",
+      "fix": "Use typography.title (18px)",
+      "count": 4,
+      "crop": "evidence/27.png",
+      "where": "MMargin",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "type",
+      "value": "700",
+      "detail": "Font weight 700 on div.brand isn't used in DESIGN.md",
+      "fix": "Use 650",
+      "count": 6,
+      "crop": "evidence/28.png",
+      "where": "MMargin",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "radius",
+      "value": "9px",
+      "detail": "Corner radius 9px on span.tile isn't a rounded token",
+      "fix": "Use rounded.md (10px)",
+      "count": 2,
+      "crop": "evidence/29.png",
+      "where": "M",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#EEF2FF",
+      "detail": "Off-palette background colour #EEF2FF on a.active",
+      "fix": "Use colors.surface (#FFFFFF)",
+      "count": 2,
+      "crop": "evidence/30.png",
+      "where": "Dashboard",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "9px",
+      "detail": "Spacing 9px on a.active is off the scale",
+      "fix": "Use spacing.sm (8px)",
+      "count": 24,
+      "crop": "evidence/31.png",
+      "where": "Dashboard",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "2px",
+      "detail": "Spacing 2px on a.active is off the scale",
+      "fix": "Use spacing.xs (4px)",
+      "count": 20,
+      "crop": "evidence/32.png",
+      "where": "Dashboard",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#374151",
+      "detail": "Off-palette text colour #374151 on a",
+      "fix": "Use colors.muted (#5E5D59)",
+      "count": 12,
+      "crop": "evidence/33.png",
+      "where": "NotesNew",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#15803D",
+      "detail": "Off-palette text colour #15803D on span.badge",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 4,
+      "crop": "evidence/34.png",
+      "where": "New",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#DCFCE7",
+      "detail": "Off-palette background colour #DCFCE7 on span.badge",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 4,
+      "crop": "evidence/35.png",
+      "where": "New",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#EF4444",
+      "detail": "Off-palette background colour #EF4444 on span.count",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/36.png",
+      "where": "3",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "1px",
+      "detail": "Spacing 1px on span.count is off the scale",
+      "fix": "Use spacing.xs (4px)",
+      "count": 4,
+      "crop": "evidence/37.png",
+      "where": "3",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "spacing",
+      "value": "7px",
+      "detail": "Spacing 7px on span.count is off the scale",
+      "fix": "Use spacing.sm (8px)",
+      "count": 4,
+      "crop": "evidence/38.png",
+      "where": "3",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "contrast",
+      "value": "#FFFFFF on #EF4444",
+      "detail": "Text \"3\" is 3.76:1, needs 4.5:1",
+      "fix": "Use colors.ink (#141413) on this background",
+      "count": 2,
+      "crop": "evidence/39.png",
+      "where": "3",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#1D4ED8",
+      "detail": "Off-palette text colour #1D4ED8 on span.badge",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/40.png",
+      "where": "Beta",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#DBEAFE",
+      "detail": "Off-palette background colour #DBEAFE on span.badge",
+      "fix": "Use colors.canvas (#F4F3F0)",
+      "count": 2,
+      "crop": "evidence/41.png",
+      "where": "Beta",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "type",
+      "value": "20px",
+      "detail": "Font size 20px on h2 isn't on the type scale",
+      "fix": "Use typography.title (18px)",
+      "count": 2,
+      "crop": "evidence/42.png",
+      "where": "Your Invoices 💸",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#E5E7EB",
+      "detail": "Off-palette border colour #E5E7EB on div.row",
+      "fix": "Use colors.line (#E4E2DD)",
+      "count": 6,
+      "crop": "evidence/43.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "radius",
+      "value": "14px",
+      "detail": "Corner radius 14px on div.row isn't a rounded token",
+      "fix": "Use rounded.lg (16px)",
+      "count": 6,
+      "crop": "evidence/44.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#6D28D9",
+      "detail": "Off-palette text colour #6D28D9 on span.chip",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/45.png",
+      "where": "Pending",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#EDE9FE",
+      "detail": "Off-palette background colour #EDE9FE on span.chip",
+      "fix": "Use colors.canvas (#F4F3F0)",
+      "count": 2,
+      "crop": "evidence/46.png",
+      "where": "Pending",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#B45309",
+      "detail": "Off-palette text colour #B45309 on span.chip",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/47.png",
+      "where": "Overdue",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "color",
+      "value": "#FEF3C7",
+      "detail": "Off-palette background colour #FEF3C7 on span.chip",
+      "fix": "Use colors.accent (#C2410C)",
+      "count": 2,
+      "crop": "evidence/48.png",
+      "where": "Overdue",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "placeholder-as-label",
+      "detail": "2 fields (\"Email Address\", \"Password\") have no visible label, only placeholder text that vanishes when you type",
+      "fix": "Put a visible label above each field and keep the placeholder for an example",
+      "count": 4,
+      "crop": "evidence/49.png",
+      "where": "Email Address",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "competing-buttons",
+      "detail": "4 filled buttons compete in one form: \"Sign In\", \"Continue with SSO\", \"Use a passkey\", \"Create Account\"",
+      "fix": "Keep one filled main button; make the others outline or text buttons",
+      "count": 2,
+      "crop": "evidence/50.png",
+      "where": "Continue with SSO",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "error-far-from-field",
+      "detail": "Error \"Invalid password. Please try again.\" sits 208px away from the field it's about",
+      "fix": "Show the message right under the field, and mark that field",
+      "count": 2,
+      "crop": "evidence/51.png",
+      "where": "Invalid password. Please try again.",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "mixed-icon-sizes",
+      "detail": "Nav icons come in 3 sizes: 18, 20, 22px",
+      "fix": "Use one icon size across the nav",
+      "count": 2,
+      "crop": "evidence/52.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "mixed-icon-styles",
+      "detail": "Nav icons mix styles: filled, outline, emoji",
+      "fix": "Use one icon set with one line weight",
+      "count": 2,
+      "crop": "evidence/53.png",
+      "where": "",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "word-badges",
+      "detail": "Word badges in the nav: \"New\", \"Beta\"",
+      "fix": "Drop word badges; keep a count only when something needs the person",
+      "count": 4,
+      "crop": "evidence/54.png",
+      "where": "New",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "loud-active-state",
+      "detail": "Active nav item is marked 3 ways: tinted fill, coloured text, side bar",
+      "fix": "Use one quiet highlight, like a light grey fill",
+      "count": 2,
+      "crop": "evidence/55.png",
+      "where": "Dashboard",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "settings-mid-nav",
+      "detail": "\"Settings\" sits between main nav items",
+      "fix": "Move Settings and Help to the bottom of the nav, under a divider",
+      "count": 2,
+      "crop": "evidence/56.png",
+      "where": "Settings",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "repeated-labels",
+      "detail": "Every row repeats \"Invoice:\", \"Date:\", \"Amount:\"",
+      "fix": "Drop the labels; let position and a column header say what each value is",
+      "count": 2,
+      "crop": "evidence/57.png",
+      "where": "Invoice: Pro planDate: Nov 1, 2026Amount",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "ragged-amounts",
+      "detail": "Amounts in this list don't line up (right edges vary by 20px)",
+      "fix": "Right-align amounts in one column with tabular numbers",
+      "count": 2,
+      "crop": "evidence/58.png",
+      "where": "Invoice: Pro planDate: Nov 1, 2026Amount",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "every-status-coloured",
+      "detail": "Every status has its own colour (3 colours), so nothing stands out",
+      "fix": "Keep colour for the status that needs action; show the rest as plain text",
+      "count": 2,
+      "crop": "evidence/59.png",
+      "where": "Paid",
+      "widths": [
+        375,
+        1280
+      ]
+    },
+    {
+      "category": "patterns",
+      "value": "rows-as-cards",
+      "detail": "3 list rows are drawn as separate cards",
+      "fix": "Put the rows in one container with thin dividers",
+      "count": 2,
+      "crop": "evidence/60.png",
+      "where": "Invoice: Pro planDate: Nov 1, 2026Amount",
+      "widths": [
+        375,
+        1280
+      ]
+    }
+  ]
+}

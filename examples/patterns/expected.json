@@ -1,0 +1,17 @@
+{
+  "note": "before.html is an AI first draft with each pattern planted once; all 12 must be found and no other pattern finding. after.html is the same screens fixed with DESIGN.md tokens: no pattern findings, score 95+.",
+  "seeded": [
+    { "category": "patterns", "value": "placeholder-as-label" },
+    { "category": "patterns", "value": "competing-buttons" },
+    { "category": "patterns", "value": "error-far-from-field" },
+    { "category": "patterns", "value": "mixed-icon-sizes" },
+    { "category": "patterns", "value": "mixed-icon-styles" },
+    { "category": "patterns", "value": "word-badges" },
+    { "category": "patterns", "value": "loud-active-state" },
+    { "category": "patterns", "value": "settings-mid-nav" },
+    { "category": "patterns", "value": "repeated-labels" },
+    { "category": "patterns", "value": "ragged-amounts" },
+    { "category": "patterns", "value": "every-status-coloured" },
+    { "category": "patterns", "value": "rows-as-cards" }
+  ]
+}

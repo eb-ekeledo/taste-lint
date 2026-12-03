@@ -1,11 +1,11 @@
 ---
 name: taste-lint
-description: Grades a rendered UI against the project's DESIGN.md and reports drift as a scored report card with fixes. Use when someone asks whether a page follows the design system or DESIGN.md, to check for design drift, off-brand colours, inconsistent spacing or type, or to lint a page's design before shipping. Not for writing a DESIGN.md or reviewing code logic.
+description: Grades a rendered UI against the project's DESIGN.md and checks it for common UI mistakes (placeholder labels, competing buttons, far-off errors, messy nav icons and badges, ragged list amounts), reported as a scored report card with fixes. Use when someone asks whether a page follows the design system or DESIGN.md, to check for design drift, off-brand colours, inconsistent spacing or type, to unslop an AI-made screen, or to lint a page's design before shipping. Not for writing a DESIGN.md or reviewing code logic.
 ---
 
 # taste-lint
 
-DESIGN.md tells agents how a product should look. Its own linter checks that the file is valid. Nothing checked that the shipped UI actually follows it. This does.
+DESIGN.md tells agents how a product should look. Its own linter checks that the file is valid. Nothing checked that the shipped UI actually follows it. This does, and it also catches the small pattern mistakes that make AI-made screens look unfinished.
 
 ## Two passes
 
@@ -17,9 +17,30 @@ DESIGN.md tells agents how a product should look. Its own linter checks that the
 | Type | Font family, size and weight from `typography`; line height and letter spacing too, wherever the token at that size defines them | 25 |
 | Spacing | Padding, vertical margins and gaps on the `spacing` scale | 20 |
 | Radius | Corners from `rounded` (pills allowed when a `full` token exists) | 10 |
-| Contrast | Text meets WCAG AA against its background | 20 |
+| Contrast | Text meets WCAG AA against its background | 15 |
+| Patterns | Form, nav and list mistakes (below) | 20 |
 
-Each distinct problem costs 12 points in its category. The same page always gets the same score.
+Colour and type weigh 20, spacing 15. Each distinct problem costs 12 points in its category. The same page always gets the same score.
+
+**Pattern checks** (`scripts/patterns.js`), each a plain rule on the rendered page:
+
+| Where | Check | Fix it suggests |
+| --- | --- | --- |
+| Forms | `placeholder-as-label`: two or more fields whose only label is placeholder text | A visible label above each field |
+| Forms | `competing-buttons`: more than one filled button in one form | One filled main button, the rest outline or text |
+| Forms | `error-far-from-field`: an error message more than 40px from the field it names | The message right under that field |
+| Nav | `mixed-icon-sizes`, `mixed-icon-styles`: nav icons in more than one size, or mixing filled, outline, emoji and images | One icon size, one icon set |
+| Nav | `word-badges`: "New", "Beta", "Pro" pills (number counts are fine) | Drop them |
+| Nav | `loud-active-state`: active item marked two or more ways (tinted fill, coloured text, side bar) | One quiet highlight |
+| Nav | `settings-mid-nav`: Settings, Help or Log out with main items below it | Move them to the bottom |
+| Lists | `repeated-labels`: every row repeats "Date:", "Amount:" | Drop the labels |
+| Lists | `ragged-amounts`: money values whose edges don't line up | Right-align with tabular numbers |
+| Lists | `every-status-coloured`: three or more status colours in one list | Colour only the status that needs action |
+| Lists | `rows-as-cards`: data rows drawn as separate bordered cards with gaps | One container with dividers |
+
+Search, command and lone fields (a chat box, a newsletter signup) may use a placeholder alone. `--no-patterns` turns the category off.
+
+**No DESIGN.md?** The run still works: it checks contrast and patterns only (contrast 25, patterns 75) and says so. Mention that adding a DESIGN.md unlocks the token checks.
 
 ```bash
 node scripts/measure.js --design DESIGN.md --url http://localhost:3000 --out taste-lint --widths 375,1280
@@ -36,6 +57,7 @@ It writes `report.html` (the report card with evidence crops), `report.png`, and
 
 - **Hierarchy:** is the one most important thing obvious?
 - **Rules in prose:** does the page break any written rule? (for example "accent only for the primary action")
+- **Extras:** is there anything nobody reads (a tagline under the title, terms under the button, a "Remember me" nobody needs)? Name what to cut.
 - **Density and rhythm:** consistent with the system's described feel?
 - **Tone:** does it feel like the overview says it should?
 
@@ -43,7 +65,7 @@ Never fold the look scores into the measured score. Show them as a separate row 
 
 ## Presenting results
 
-1. Lead with the score and the verdict: "65, below 80. 14 problems, 5 of them in type."
+1. Lead with the score and the verdict: "65, below 80. 14 problems, 5 of them in type." Name pattern problems first; they are the ones people notice.
 2. Show the top problems as a short table: what, where, fix.
 3. Point to `taste-lint/report.html` for the evidence crops.
 4. Then the look pass, four lines.
@@ -52,6 +74,7 @@ Never fold the look scores into the measured score. Show them as a separate row 
 
 - Only auto-apply straight token swaps: a literal value replaced by the suggested token (`#3B82F6` → `var(--colors-accent)` or the project's equivalent). Use the project's existing way of referencing tokens.
 - Anything that needs judgment (a font swap that changes layout, a contrast fix that changes the brand feel) gets listed, not applied.
+- Pattern problems change markup, so list them with the fix and apply them only when the person asks; then re-run to show they're gone.
 - Re-run the measure pass after fixing and show the new score.
 
 ## Notes
