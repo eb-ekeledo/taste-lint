@@ -31,6 +31,10 @@
     "contrast": {
       "problems": 0,
       "score": 100
+    },
+    "patterns": {
+      "problems": 0,
+      "score": 100
     }
   },
   "elementsChecked": 34,

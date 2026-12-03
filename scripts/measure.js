@@ -7,11 +7,13 @@
  *
  * Options: --widths 375,1280 (or --width 1280)  --threshold 80 (exit 1 below)  --routes /,/pricing (with --url)
  *          --ignore ".chat-widget,iframe"  (elements inside [data-taste-lint-ignore] are always skipped)
+ *          --no-patterns  (tokens only: skip the form, nav and list pattern checks in patterns.js)
  * Writes report.json, report.html, report.png and evidence crops to the out folder.
  */
 const fs = require('fs');
 const path = require('path');
 const { load } = require('./design-md.js');
+const { patternChecks } = require('./patterns.js');
 
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) {
@@ -29,20 +31,27 @@ const widths = arg('widths', arg('width', '1280')).split(',').map(Number).filter
 const ignore = ['[data-taste-lint-ignore]', ...(arg('ignore', '') ? arg('ignore').split(',').map((x) => x.trim()) : [])].join(',');
 const threshold = Number(arg('threshold', 80));
 const routes = arg('routes', '/').split(',');
+const patterns = !argv.includes('--no-patterns');
 
 if (!url && !html) {
   console.error('Give a page: --url http://localhost:3000 or --html page.html');
   process.exit(2);
 }
 
-const tokens = load(designPath);
+// No DESIGN.md: there are no tokens to compare with, so only contrast and the pattern checks run.
+const hasDesign = fs.existsSync(designPath);
+if (!hasDesign) console.warn(`No ${designPath} found: checking contrast${patterns ? ' and UI patterns' : ''} only. Add a DESIGN.md to check colour, type, spacing and radius too.`);
+const tokens = hasDesign ? load(designPath)
+  : { name: path.basename(process.cwd()), colors: [], type: [], families: [], sizes: [], weights: [], spacing: [], rounded: [], broken: [], raw: {} };
 for (const b of tokens.broken) console.warn(`DESIGN.md: ${b.where} points at ${b.ref}, which doesn't exist`);
 fs.mkdirSync(path.join(outDir, 'evidence'), { recursive: true });
 
 // Category weights for the overall score. The measure pass is deterministic.
-const WEIGHTS = { color: 25, type: 25, spacing: 20, radius: 10, contrast: 20 };
+const WEIGHTS = { color: 20, type: 20, spacing: 15, radius: 10, contrast: 15, patterns: 20 };
+if (!patterns) delete WEIGHTS.patterns;
+if (!hasDesign) for (const c of ['color', 'type', 'spacing', 'radius']) delete WEIGHTS[c];
 const PENALTY = 12; // points per distinct problem
-const LABELS = { color: 'Colour', type: 'Type', spacing: 'Spacing', radius: 'Radius', contrast: 'Contrast' };
+const LABELS = { color: 'Colour', type: 'Type', spacing: 'Spacing', radius: 'Radius', contrast: 'Contrast', patterns: 'Patterns' };
 
 // ---------- colour maths ----------
 function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 }; }
@@ -199,8 +208,16 @@ const nearest = (list, value, dist) => list.reduce((best, t) => { const d = dist
           const short = bgTok && bgTok.name.replace(/^colors\./, '');
           const paired = bgTok && tokens.colors.find((t) => [`colors.${short}-ink`, `colors.on-${short}`].includes(t.name) && contrast(t.hex, bg) >= need);
           const better = paired || tokens.colors.filter((t) => contrast(t.hex, bg) >= need).sort((a, b) => deltaE(a.hex, fg) - deltaE(b.hex, fg))[0];
-          add('contrast', `${fg} on ${bg}`, el, `Text "${el.text.slice(0, 24)}" is ${cr.toFixed(2)}:1, needs ${need}:1`, better ? `Use ${better.name} (${better.hex}) on this background` : 'Change the background');
+          add('contrast', `${fg} on ${bg}`, el, `Text "${el.text.slice(0, 24)}" is ${cr.toFixed(2)}:1, needs ${need}:1`, better ? `Use ${better.name} (${better.hex}) on this background` : 'Raise the contrast between the text and its background');
         }
+      }
+    }
+
+    // Patterns: form, nav and list mistakes that tokens can't catch (see patterns.js).
+    if (patterns) {
+      for (const p of await page.evaluate(patternChecks, ignore)) {
+        add('patterns', p.value, { id: 0, tag: '', cls: '', text: p.text, box: p.box }, p.detail, p.fix);
+        findings.get('patterns|' + p.value).count += p.count - 1;
       }
     }
 
@@ -224,9 +241,10 @@ const nearest = (list, value, dist) => list.reduce((best, t) => { const d = dist
     const n = list.filter((f) => f.category === c).length;
     cats[c] = { problems: n, score: Math.max(0, 100 - PENALTY * n) };
   }
-  const total = Math.round(Object.entries(WEIGHTS).reduce((s, [c, w]) => s + cats[c].score * w, 0) / 100);
+  const weightSum = Object.values(WEIGHTS).reduce((a, b) => a + b, 0);
+  const total = Math.round(Object.entries(WEIGHTS).reduce((s, [c, w]) => s + cats[c].score * w, 0) / weightSum);
   const report = {
-    design: tokens.name, page: html ? path.relative(process.cwd(), path.resolve(html)) : url, routes, widths, score: total, threshold, pass: total >= threshold,
+    design: hasDesign ? tokens.name : null, page: html ? path.relative(process.cwd(), path.resolve(html)) : url, routes, widths, score: total, threshold, pass: total >= threshold,
     categories: cats, elementsChecked: checked,
     designWarnings: tokens.broken.map((b) => `${b.where} points at ${b.ref}, which doesn't exist`),
     findings: list.map(({ category, value, detail, fix, count, crop, examples, widths: at }) => ({ category, value, detail, fix, count, crop, where: examples[0] && examples[0].text, widths: at })),
@@ -235,7 +253,7 @@ const nearest = (list, value, dist) => list.reduce((best, t) => { const d = dist
 
   // ---------- report card ----------
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const order = ['color', 'type', 'spacing', 'radius', 'contrast'];
+  const order = Object.keys(WEIGHTS);
   const card = `<!doctype html><html><head><meta charset="utf-8"><title>taste-lint report</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;650&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -269,11 +287,11 @@ const nearest = (list, value, dist) => list.reduce((best, t) => { const d = dist
 </style></head><body><div class="wrap">
   <div class="top">
     <div class="panel"><p class="kicker mono">taste-lint</p><div class="score">${total}</div><span class="verdict mono">${total >= threshold ? 'Pass' : 'Below ' + threshold}</span></div>
-    <div class="panel"><h1>${esc(tokens.name)} · DESIGN.md check</h1><p class="sub">${list.length ? list.length + ' distinct problems across ' + checked + ' elements' : 'No problems across ' + checked + ' elements'} · ${widths.join(' and ')}px</p>
+    <div class="panel"><h1>${esc(tokens.name)} · ${hasDesign ? 'DESIGN.md' + (patterns ? ' and pattern' : '') : 'Pattern and contrast'} check</h1><p class="sub">${list.length ? list.length + ' distinct problems across ' + checked + ' elements' : 'No problems across ' + checked + ' elements'} · ${widths.join(' and ')}px</p>
       <div class="bars">${order.map((c) => `<div class="bar"><span>${LABELS[c]}</span><div class="track"><div class="fill ${cats[c].score < 70 ? 'low' : ''}" style="width:${cats[c].score}%"></div></div><span class="num mono">${cats[c].score}${cats[c].problems ? ' · ' + cats[c].problems : ''}</span></div>`).join('')}</div>
     </div>
   </div>
-  ${list.length ? `<div class="grid">${list.slice(0, 24).map((f) => `<div class="f"><div class="crop">${f.crop ? `<img src="${f.crop}">` : ''}</div><div class="fb"><span class="tag mono">${LABELS[f.category]} · ${esc(f.value)}${widths.length > 1 && f.widths.length < widths.length ? ' · ' + f.widths.join(', ') + 'px only' : ''}</span><p>${esc(f.detail)}</p><span class="fix">${esc(f.fix)}</span></div></div>`).join('')}</div>` : '<div class="panel clean">Everything on this page matches DESIGN.md.</div>'}
+  ${list.length ? `<div class="grid">${[...list.filter((f) => f.category === 'patterns'), ...list.filter((f) => f.category !== 'patterns')].slice(0, 24).map((f) => `<div class="f"><div class="crop">${f.crop ? `<img src="${f.crop}">` : ''}</div><div class="fb"><span class="tag mono">${LABELS[f.category]} · ${esc(f.value)}${widths.length > 1 && f.widths.length < widths.length ? ' · ' + f.widths.join(', ') + 'px only' : ''}</span><p>${esc(f.detail)}</p><span class="fix">${esc(f.fix)}</span></div></div>`).join('')}</div>` : `<div class="panel clean">${hasDesign ? 'Everything on this page matches DESIGN.md.' : 'No pattern or contrast problems on this page.'}</div>`}
 </div></body></html>`;
   fs.writeFileSync(path.join(outDir, 'report.html'), card);
   const rp = await browser.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 1 });

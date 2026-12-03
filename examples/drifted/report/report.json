@@ -8,7 +8,7 @@
     375,
     1280
   ],
-  "score": 65,
+  "score": 72,
   "threshold": 80,
   "pass": false,
   "categories": {
@@ -31,6 +31,10 @@
     "contrast": {
       "problems": 2,
       "score": 76
+    },
+    "patterns": {
+      "problems": 0,
+      "score": 100
     }
   },
   "elementsChecked": 34,
